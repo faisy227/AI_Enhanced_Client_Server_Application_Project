@@ -32,8 +32,17 @@ app.get('/', (req, res) => {
      // This sends: public/index.html 
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 })
-// test route
-app.get('/api/data', (req, res) => {
+// route for getting
+app.get('/api/items', (req, res) => {
+    res.send(items)
+})
+// for searching smart
+app.get('/api/search', (req, res) => {
+    res.send(items)
+})
+
+// for grading/tetsing
+app.get('/api/evaluation', (req, res) => {
     res.send(items)
 })
 app.listen(PORT, () => {
