@@ -1,0 +1,502 @@
+[
+    {
+        "id": 101,
+        "name": "Sony Wireless Headphones",
+        "category": "Electronics",
+        "color": "Black",
+        "description": "Over-ear Bluetooth headset with padded ear cups.",
+        "location": "Scott Library",
+        "date": "2026-11-26",
+        "status": "Found"
+    },
+    {
+        "id": 102,
+        "name": "Student ID Card",
+        "category": "Personal Belongings",
+        "color": "White",
+        "description": "University identification card in a clear holder.",
+        "location": "Student Centre",
+        "date": "2026-11-25",
+        "status": "Found"
+    },
+    {
+        "id": 103,
+        "name": "Hydro Flask Bottle",
+        "category": "Accessories",
+        "color": "Blue",
+        "description": "Reusable insulated water bottle with a dent near the base.",
+        "location": "Vari Hall",
+        "date": "2026-11-24",
+        "status": "Found"
+    },
+    {
+        "id": 104,
+        "name": "Apple AirPods",
+        "category": "Electronics",
+        "color": "White",
+        "description": "Wireless earbuds in a white charging case.",
+        "location": "Scott Library",
+        "date": "2026-11-27",
+        "status": "Found"
+    },
+    {
+        "id": 105,
+        "name": "Nike Backpack",
+        "category": "Bags",
+        "color": "Black",
+        "description": "School bag with a front zipper and two compartments.",
+        "location": "Curtis Lecture Halls",
+        "date": "2026-11-23",
+        "status": "Lost"
+    },
+    {
+        "id": 106,
+        "name": "Samsung Galaxy Phone",
+        "category": "Electronics",
+        "color": "Black",
+        "description": "Mobile phone with a protective rubber case.",
+        "location": "Vari Hall",
+        "date": "2026-11-28",
+        "status": "Found"
+    },
+    {
+        "id": 107,
+        "name": "Dell Laptop Charger",
+        "category": "Electronics",
+        "color": "Black",
+        "description": "65W power adapter with a round connector.",
+        "location": "Steacie Library",
+        "date": "2026-11-22",
+        "status": "Found"
+    },
+    {
+        "id": 108,
+        "name": "Folding Umbrella",
+        "category": "Accessories",
+        "color": "Red",
+        "description": "Compact umbrella with a wrist strap.",
+        "location": "York Lanes",
+        "date": "2026-11-29",
+        "status": "Lost"
+    },
+    {
+        "id": 109,
+        "name": "Leather Wallet",
+        "category": "Personal Belongings",
+        "color": "Brown",
+        "description": "Bifold wallet with several card slots.",
+        "location": "Student Centre",
+        "date": "2026-11-26",
+        "status": "Found"
+    },
+    {
+        "id": 110,
+        "name": "Prescription Glasses",
+        "category": "Accessories",
+        "color": "Black",
+        "description": "Rectangular spectacles in a hard case.",
+        "location": "Scott Library",
+        "date": "2026-11-23",
+        "status": "Lost"
+    },
+    {
+        "id": 111,
+        "name": "Scientific Calculator",
+        "category": "Electronics",
+        "color": "Grey",
+        "description": "Casio calculator with a sliding cover.",
+        "location": "Ross Building",
+        "date": "2026-11-20",
+        "status": "Found"
+    },
+    {
+        "id": 112,
+        "name": "Adidas Backpack",
+        "category": "Bags",
+        "color": "Blue",
+        "description": "Navy school bag with white stripes.",
+        "location": "Curtis Lecture Halls",
+        "date": "2026-11-27",
+        "status": "Found"
+    },
+    {
+        "id": 113,
+        "name": "House Keys",
+        "category": "Personal Belongings",
+        "color": "Silver",
+        "description": "Three keys attached to a green keyring.",
+        "location": "Vari Hall",
+        "date": "2026-11-24",
+        "status": "Lost"
+    },
+    {
+        "id": 114,
+        "name": "USB Flash Drive",
+        "category": "Electronics",
+        "color": "Red",
+        "description": "32 GB memory stick with a removable cap.",
+        "location": "Steacie Library",
+        "date": "2026-11-21",
+        "status": "Found"
+    },
+    {
+        "id": 115,
+        "name": "Winter Scarf",
+        "category": "Clothing",
+        "color": "Grey",
+        "description": "Knitted wool scarf with fringed ends.",
+        "location": "York Lanes",
+        "date": "2026-11-28",
+        "status": "Lost"
+    },
+    {
+        "id": 116,
+        "name": "Stanley Tumbler",
+        "category": "Accessories",
+        "color": "Pink",
+        "description": "Large insulated drinking cup with handle and straw.",
+        "location": "Student Centre",
+        "date": "2026-11-25",
+        "status": "Found"
+    },
+    {
+        "id": 117,
+        "name": "Apple iPhone",
+        "category": "Electronics",
+        "color": "Black",
+        "description": "Smartphone in a clear case with a cracked corner.",
+        "location": "Scott Library",
+        "date": "2026-11-22",
+        "status": "Found"
+    },
+    {
+        "id": 118,
+        "name": "Notebook",
+        "category": "Academic Supplies",
+        "color": "Green",
+        "description": "Spiral-bound notebook containing calculus notes.",
+        "location": "Ross Building",
+        "date": "2026-11-29",
+        "status": "Lost"
+    },
+    {
+        "id": 119,
+        "name": "Pencil Case",
+        "category": "Academic Supplies",
+        "color": "Purple",
+        "description": "Fabric pouch containing pens and highlighters.",
+        "location": "Curtis Lecture Halls",
+        "date": "2026-11-26",
+        "status": "Found"
+    },
+    {
+        "id": 120,
+        "name": "Denim Jacket",
+        "category": "Clothing",
+        "color": "Blue",
+        "description": "Medium-sized jacket with metal buttons.",
+        "location": "Vari Hall",
+        "date": "2026-11-23",
+        "status": "Lost"
+    },
+    {
+        "id": 121,
+        "name": "JBL Earbuds",
+        "category": "Electronics",
+        "color": "Black",
+        "description": "In-ear wireless earphones in a small charging case.",
+        "location": "Scott Library",
+        "date": "2026-11-20",
+        "status": "Found"
+    },
+    {
+        "id": 122,
+        "name": "Canvas Tote Bag",
+        "category": "Bags",
+        "color": "Beige",
+        "description": "Reusable shoulder bag with a floral print.",
+        "location": "York Lanes",
+        "date": "2026-11-27",
+        "status": "Found"
+    },
+    {
+        "id": 123,
+        "name": "Textbook",
+        "category": "Academic Supplies",
+        "color": "Blue",
+        "description": "Introductory economics book with highlighted pages.",
+        "location": "Scott Library",
+        "date": "2026-11-24",
+        "status": "Lost"
+    },
+    {
+        "id": 124,
+        "name": "Transit Card",
+        "category": "Personal Belongings",
+        "color": "Green",
+        "description": "PRESTO fare card in a plastic sleeve.",
+        "location": "York University Station",
+        "date": "2026-11-21",
+        "status": "Found"
+    },
+    {
+        "id": 125,
+        "name": "Laptop Sleeve",
+        "category": "Bags",
+        "color": "Grey",
+        "description": "Padded zippered sleeve for a 13-inch computer.",
+        "location": "Steacie Library",
+        "date": "2026-11-28",
+        "status": "Lost"
+    },
+    {
+        "id": 126,
+        "name": "Winter Gloves",
+        "category": "Clothing",
+        "color": "Black",
+        "description": "Pair of insulated gloves with touchscreen fingertips.",
+        "location": "Vari Hall",
+        "date": "2026-11-25",
+        "status": "Found"
+    },
+    {
+        "id": 127,
+        "name": "Reusable Bottle",
+        "category": "Accessories",
+        "color": "Blue",
+        "description": "Plastic drinking bottle with a flip-top lid.",
+        "location": "Tait McKenzie Centre",
+        "date": "2026-11-22",
+        "status": "Found"
+    },
+    {
+        "id": 128,
+        "name": "Apple MacBook Charger",
+        "category": "Electronics",
+        "color": "White",
+        "description": "USB-C power adapter with a braided cable.",
+        "location": "Scott Library",
+        "date": "2026-11-29",
+        "status": "Lost"
+    },
+    {
+        "id": 129,
+        "name": "Lunch Bag",
+        "category": "Bags",
+        "color": "Red",
+        "description": "Insulated food carrier with a black handle.",
+        "location": "Student Centre",
+        "date": "2026-11-26",
+        "status": "Found"
+    },
+    {
+        "id": 130,
+        "name": "Mechanical Pencil",
+        "category": "Academic Supplies",
+        "color": "Silver",
+        "description": "Metal drafting pencil with 0.5 mm lead.",
+        "location": "Ross Building",
+        "date": "2026-11-23",
+        "status": "Lost"
+    },
+    {
+        "id": 131,
+        "name": "Bluetooth Speaker",
+        "category": "Electronics",
+        "color": "Blue",
+        "description": "Small portable cylindrical speaker.",
+        "location": "Tait McKenzie Centre",
+        "date": "2026-11-20",
+        "status": "Found"
+    },
+    {
+        "id": 132,
+        "name": "Baseball Cap",
+        "category": "Clothing",
+        "color": "Black",
+        "description": "Adjustable cap with a white embroidered logo.",
+        "location": "Tait McKenzie Centre",
+        "date": "2026-11-27",
+        "status": "Found"
+    },
+    {
+        "id": 133,
+        "name": "Car Keys",
+        "category": "Personal Belongings",
+        "color": "Black",
+        "description": "Remote key fob attached to a silver ring.",
+        "location": "York Lanes",
+        "date": "2026-11-24",
+        "status": "Lost"
+    },
+    {
+        "id": 134,
+        "name": "Reading Glasses",
+        "category": "Accessories",
+        "color": "Brown",
+        "description": "Round tortoiseshell frames without a case.",
+        "location": "Scott Library",
+        "date": "2026-11-21",
+        "status": "Found"
+    },
+    {
+        "id": 135,
+        "name": "Math Notebook",
+        "category": "Academic Supplies",
+        "color": "Green",
+        "description": "Hardcover exercise book with algebra notes.",
+        "location": "Curtis Lecture Halls",
+        "date": "2026-11-28",
+        "status": "Lost"
+    },
+    {
+        "id": 136,
+        "name": "Gym Bag",
+        "category": "Bags",
+        "color": "Black",
+        "description": "Duffel bag with a separate shoe compartment.",
+        "location": "Tait McKenzie Centre",
+        "date": "2026-11-25",
+        "status": "Found"
+    },
+    {
+        "id": 137,
+        "name": "USB-C Cable",
+        "category": "Electronics",
+        "color": "White",
+        "description": "One-metre charging cable with USB-C ends.",
+        "location": "Steacie Library",
+        "date": "2026-11-22",
+        "status": "Found"
+    },
+    {
+        "id": 138,
+        "name": "Rain Jacket",
+        "category": "Clothing",
+        "color": "Yellow",
+        "description": "Lightweight waterproof jacket with a hood.",
+        "location": "Vari Hall",
+        "date": "2026-11-29",
+        "status": "Lost"
+    },
+    {
+        "id": 139,
+        "name": "Coin Purse",
+        "category": "Personal Belongings",
+        "color": "Pink",
+        "description": "Small zippered pouch with a heart pattern.",
+        "location": "Student Centre",
+        "date": "2026-11-26",
+        "status": "Found"
+    },
+    {
+        "id": 140,
+        "name": "Travel Mug",
+        "category": "Accessories",
+        "color": "Silver",
+        "description": "Stainless steel coffee cup with a black lid.",
+        "location": "York Lanes",
+        "date": "2026-11-23",
+        "status": "Lost"
+    },
+    {
+        "id": 141,
+        "name": "Sony Headphones",
+        "category": "Electronics",
+        "color": "Blue",
+        "description": "Over-ear wireless headset with folding hinges.",
+        "location": "Steacie Library",
+        "date": "2026-11-20",
+        "status": "Found"
+    },
+    {
+        "id": 142,
+        "name": "Laptop Backpack",
+        "category": "Bags",
+        "color": "Black",
+        "description": "Large backpack with a padded computer compartment.",
+        "location": "Scott Library",
+        "date": "2026-11-27",
+        "status": "Found"
+    },
+    {
+        "id": 143,
+        "name": "Water Bottle",
+        "category": "Accessories",
+        "color": "Green",
+        "description": "Metal flask with a screw cap and carrying loop.",
+        "location": "Tait McKenzie Centre",
+        "date": "2026-11-24",
+        "status": "Lost"
+    },
+    {
+        "id": 144,
+        "name": "Student Planner",
+        "category": "Academic Supplies",
+        "color": "Pink",
+        "description": "Weekly organizer with handwritten deadlines.",
+        "location": "Ross Building",
+        "date": "2026-11-21",
+        "status": "Found"
+    },
+    {
+        "id": 145,
+        "name": "Wool Hat",
+        "category": "Clothing",
+        "color": "Red",
+        "description": "Knitted beanie with a folded brim.",
+        "location": "York University Station",
+        "date": "2026-11-28",
+        "status": "Lost"
+    },
+    {
+        "id": 146,
+        "name": "Portable Power Bank",
+        "category": "Electronics",
+        "color": "Black",
+        "description": "Rectangular battery pack with two USB ports.",
+        "location": "Vari Hall",
+        "date": "2026-11-25",
+        "status": "Found"
+    },
+    {
+        "id": 147,
+        "name": "Umbrella",
+        "category": "Accessories",
+        "color": "Black",
+        "description": "Full-length umbrella with a curved handle.",
+        "location": "Curtis Lecture Halls",
+        "date": "2026-11-22",
+        "status": "Found"
+    },
+    {
+        "id": 148,
+        "name": "Card Holder",
+        "category": "Personal Belongings",
+        "color": "Brown",
+        "description": "Slim leather holder with four card pockets.",
+        "location": "York Lanes",
+        "date": "2026-11-29",
+        "status": "Lost"
+    },
+    {
+        "id": 149,
+        "name": "Wireless Mouse",
+        "category": "Electronics",
+        "color": "Grey",
+        "description": "Compact Logitech computer mouse with USB receiver.",
+        "location": "Steacie Library",
+        "date": "2026-11-26",
+        "status": "Found"
+    },
+    {
+        "id": 150,
+        "name": "Running Shoes",
+        "category": "Clothing",
+        "color": "White",
+        "description": "Pair of athletic shoes with blue laces.",
+        "location": "Tait McKenzie Centre",
+        "date": "2026-11-23",
+        "status": "Lost"
+    }
+]

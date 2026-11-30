@@ -3,6 +3,9 @@ const path = require('path')
 // get express
 const express = require('express')
 const app = express();
+// import data
+const items = require("./data/items.json");
+
 
 
 // get variables from .env file
@@ -16,6 +19,9 @@ app.use(cors({
     ]
 }))
 
+console.log(items);
+console.log("Total records:", items.length);
+
 // middlewear
 app.use(express.json())
 // imports ALL FILES from public:
@@ -26,7 +32,10 @@ app.get('/', (req, res) => {
      // This sends: public/index.html 
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 })
-
+// test route
+app.get('/api/data', (req, res) => {
+    res.send(items)
+})
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 })
