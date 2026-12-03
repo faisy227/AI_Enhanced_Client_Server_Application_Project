@@ -1,13 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <!-- should show in localhost:8000/index.html -->
-    <h1>Lost and Found</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a class="brand" href="#home">Campus<span>Find</span></a>
+        <nav>
+          <a href="#home">Home</a><a href="#items">Browse items</a
+          ><a href="#statistics">Statistics</a
+          ><button id="report">Report an item</button>
+        </nav>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <p class="eyebrow">UNIVERSITY LOST & FOUND</p>
+        <h1>Lost something on campus?</h1>
+        <p>Search for missing belongings or report an item you found.</p>
+        <form id="searchForm" class="search">
+          <input
+            id="query"
+            aria-label="Search items"
+            placeholder="e.g. Black headphones near Scott Library"
+          /><button>Search</button>
+        </form>
+        <label class="check"
+          ><input type="checkbox" id="ranked" checked /> Ranked search</label
+        >
+      </section>
+      <section class="stats" id="summary"></section>
+      <section id="items">
+        <div class="section-heading">
+          <div>
+            <h2>Browse items</h2>
+            <p id="resultCount">Loading items...</p>
+          </div>
+          <button class="outline" id="reset">Clear filters</button>
+        </div>
+        <form id="filters" class="filters">
+          <label
+            >Status<select id="status">
+              <option value="">All statuses</option>
+              <option>Lost</option>
+              <option>Found</option>
+            </select></label
+          ><label
+            >Category<select id="category">
+              <option value="">All categories</option>
+            </select></label
+          ><label
+            >Color<select id="color">
+              <option value="">All colors</option>
+            </select></label
+          ><label
+            >Location<select id="location">
+              <option value="">All locations</option>
+            </select></label
+          ><label>From<input type="date" id="from" /></label
+          ><label>To<input type="date" id="to" /></label
+          ><label
+            >Sort by<select id="sort">
+              <option value="date:desc">Newest first</option>
+              <option value="date:asc">Oldest first</option>
+              <option value="name:asc">Name A–Z</option>
+            </select></label
+          ><button>Apply filters</button>
+        </form>
+        <p id="message" role="status"></p>
+        <div id="cards" class="cards"></div>
+        <div class="pagination">
+          <button class="outline" id="prev">Previous</button
+          ><span id="pageLabel"></span
+          ><button class="outline" id="next">Next</button>
+        </div>
+      </section>
+      <section id="statistics">
+        <h2>Dataset statistics</h2>
+        <p>Live breakdown of reported items.</p>
+        <div id="chart"></div>
+        <p class="muted">
+          Search precision and recall are not available from the current
+          backend.
+        </p>
+      </section>
+    </main>
+    <footer>CampusFind · University Lost & Found System</footer>
+    <dialog id="editor">
+      <form id="itemForm">
+        <div class="section-heading">
+          <h2 id="formTitle">Report an item</h2>
+          <button type="button" class="outline close">Close</button>
+        </div>
+        <div class="form-grid">
+          <label>Item name<input name="name" maxlength="100" required /></label
+          ><label
+            >Status<select name="status">
+              <option>Lost</option>
+              <option>Found</option>
+            </select></label
+          ><label>Category<select name="category" required></select></label
+          ><label>Color<input name="color" maxlength="30" required /></label
+          ><label
+            >Location<input name="location" maxlength="100" required /></label
+          ><label>Date<input name="date" type="date" required /></label>
+        </div>
+        <label
+          >Description<textarea
+            name="description"
+            maxlength="500"
+            rows="4"
+            required
+          ></textarea>
+        </label>
+        <p id="formError" role="alert"></p>
+        <button id="save">Save report</button>
+      </form>
+    </dialog>
+    <dialog id="details">
+      <div class="section-heading">
+        <h2>Item details</h2>
+        <button class="outline close">Close</button>
+      </div>
+      <div id="detailBody"></div>
+      <div class="actions">
+        <button id="edit">Edit item</button
+        ><button id="remove" class="outline">Delete item</button>
+      </div>
+      <p id="detailError" role="alert"></p>
+    </dialog>
+  </body>
 </html>
