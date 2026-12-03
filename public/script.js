@@ -18,44 +18,43 @@ const categories = [
     "Academic Supplies"
 ];
 
-// container where item cards will appear
-const cards = document.getElementById("cards");
+document.addEventListener("DOMContentLoaded", function () {
 
-// search form and search input
-const searchForm = document.getElementById("searchForm");
-const query = document.getElementById("query");
+    // container where item cards will appear
+    const cards = document.getElementById("cards");
 
-//  filter form
-const filters = document.getElementById("filters");
+    // search form and search input
+    const searchForm = document.getElementById("searchForm");
+    const query = document.getElementById("query");
 
-//  filter input
-const statusFilter = document.getElementById("status");
-const categoryFilter = document.getElementById("category");
-const colorFilter = document.getElementById("color");
-const locationFilter = document.getElementById("location");
-const fromFilter = document.getElementById("from");
-const toFilter = document.getElementById("to");
-const sortFilter = document.getElementById("sort");
+    //  filter form
+    const filters = document.getElementById("filters");
 
-//  ranked search checkbox
-const ranked = document.getElementById("ranked");
+    //  filter input
+    const statusFilter = document.getElementById("status");
+    const categoryFilter = document.getElementById("category");
+    const colorFilter = document.getElementById("color");
+    const locationFilter = document.getElementById("location");
+    const fromFilter = document.getElementById("from");
+    const toFilter = document.getElementById("to");
+    const sortFilter = document.getElementById("sort");
 
-//  pagination buttons
-const prevButton = document.getElementById("prev");
-const nextButton = document.getElementById("next");
+    //  ranked search checkbox
+    const ranked = document.getElementById("ranked");
 
-// report form and popup windows
-const itemForm = document.getElementById("itemForm");
-const editor = document.getElementById("editor");
-const details = document.getElementById("details");
+    //  pagination buttons
+    const prevButton = document.getElementById("prev");
+    const nextButton = document.getElementById("next");
+
+    // report form and popup windows
+    const itemForm = document.getElementById("itemForm");
+    const editor = document.getElementById("editor");
+    const details = document.getElementById("details");
 
 //error message element
 const message = document.getElementById("message");
 
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    const itemForm = document.getElementById("itemForm");
 
 
 });
