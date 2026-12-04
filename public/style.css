@@ -4,8 +4,8 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    color: #252525;
+    font-family: "Syne", sans-serif !important;
+    color: #463a43;
     background: #f7f7f8;
     font-size: 15px;
     line-height: 1.5
@@ -16,8 +16,7 @@ header {
     border-bottom: 1px solid #ddd
 }
 
-.nav,
-main {
+.nav,main {
     max-width: 1120px;
     margin: auto;
     padding: 0 24px
@@ -40,7 +39,8 @@ main {
 
 .brand span,
 .eyebrow {
-    color: #b51f32
+    color: #ff93d2;
+    /* #ff93d2 */
 }
 
 nav {
@@ -51,22 +51,26 @@ nav {
 }
 
 nav a {
-    color: #333;
-    text-decoration: none
+    color: #463a43;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
 }
 
 button {
-    background: #b51f32;
+    background: #ff93d2;
     color: white;
-    border: 1px solid #b51f32;
-    border-radius: 5px;
-    padding: 10px 16px;
+    padding: 5px 15px;
     font: inherit;
-    cursor: pointer
+    cursor: pointer;
+    outline: none;
+    border: none;
+
 }
 
 button:hover {
-    background: #941728;
+    background:#ff93d259;
     color: white
 }
 
@@ -75,20 +79,15 @@ button:disabled {
     cursor: default
 }
 
-.outline {
-    background: white;
-    color: #a51c30;
-    border-color: #ddd
-}
+
 
 main {
     padding-bottom: 45px
 }
 
 .hero {
-    background: #f5e5e7;
-    border: 1px solid #ecd5d9;
-    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #ff93d2;;
     margin-top: 28px;
     padding: 38px 32px
 }
@@ -123,7 +122,6 @@ select,
 textarea {
     font: inherit;
     border: 1px solid #ccc;
-    border-radius: 5px;
     padding: 10px;
     background: white;
     width: 100%;
@@ -164,25 +162,7 @@ label textarea {
     margin: 22px 0
 }
 
-.stat,
-.item,
-#statistics {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 20px
-}
 
-.stat strong {
-    display: block;
-    font-size: 28px
-}
-
-.muted,
-.stat span,
-#resultCount {
-    color: #666
-}
 
 .section-heading {
     display: flex;
@@ -200,38 +180,226 @@ label textarea {
     background: white;
     padding: 16px;
     border: 1px solid #ddd;
-    border-radius: 8px
 }
 
+.stats,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.stat,
+.item,
+#statistics {
+  background: #fff;
+  border: 1px solid #ff93d2;
+  box-shadow: 8px 8px 0 0 #ff93d2;
+  padding: 20px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 28px;
+}
+
+.muted,
+.stat span,
+#resultCount {
+  color: #666;
+}
+
+/* ---- card ---- */
 .item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .12s ease, box-shadow .12s ease;
+  text-align: center;
+}
+
+.item:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 5px 5px 0 0 #ff93d2;
+}
+
+.item h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .item p {
-    color: #555;
-    margin: 0
+  margin: 0;
+  font-size: 14px;
 }
 
-.item button {
-    margin-top: auto;
-    align-self: start
+.outline {
+  margin-top: auto;
+  padding: 5px 15px;
+  font: inherit;
+  cursor: pointer;
+  background: #fff;
+  color: #ff93d2;
+  border: 1px solid #ff93d2;
+  font-weight: 600;
+}
+
+.outline:hover {
+  background: #ff93d2;
+  color: #fff;
+}
+
+.stat,
+.item,
+#statistics {
+  background: #fff;
+  border: 1px solid #ff93d2;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 0 #ff93d2;
+  padding: 20px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 28px;
+}
+
+.muted,
+.stat span,
+#resultCount {
+  color: #666;
+}
+
+/* ---- Card ---- */
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 50px 20px 20px;
+  text-align: left;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.item:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 5px 5px 0 0 #ff93d2;
+}
+
+/* ---- Card Header ---- */
+
+.card-head {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* ---- Status Tags ---- */
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 0;
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
 }
 
 .tag {
-    font-size: 12px;
-    font-weight: bold;
-    padding: 4px 9px;
-    border-radius: 4px;
-    align-self: start;
-    background: #fbe5e5;
-    color: #a51c30
+  background: #ffe4f3;
+  color: #a82a70;
 }
 
-.tag.found {
-    background: #e5f2e9;
-    color: #23643b
+.tag-found {
+  background: #e3f4e8;
+  color: #287844;
+}
+
+/* ---- Card Title ---- */
+
+.item h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.item p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.card-meta {
+  color: #777;
+}
+
+/* ---- Location and Date ---- */
+
+.card-facts {
+  list-style: none;
+  padding: 15px 0;
+  margin: 5px 0;
+  border-top: 1px solid #ff93d2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.card-facts li {
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.card-facts li span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #777;
+  margin-bottom: 5px;
+}
+
+/* ---- View Details Button ---- */
+
+.outline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 10px 15px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  background: #fff;
+  color: #a82a70;
+  border: 1px solid #ff93d2;
+  border-radius: 0;
+  font-weight: 600;
+}
+
+.outline::after {
+  content: "↗";
+  font-size: 18px;
+}
+
+.outline:hover {
+  background: #ff93d2;
+  color: #fff;
 }
 
 .pagination,
@@ -258,13 +426,12 @@ label textarea {
 .track {
     background: #eee;
     height: 12px;
-    border-radius: 4px;
-    overflow: hidden
+    overflow: hidden;
 }
 
 .bar {
     height: 100%;
-    background: #b51f32
+    background: #ff93d2
 }
 
 footer {
@@ -280,7 +447,6 @@ dialog {
     max-height: 90vh;
     overflow: auto;
     border: 1px solid #ddd;
-    border-radius: 10px;
     padding: 24px
 }
 
