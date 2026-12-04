@@ -190,27 +190,7 @@ label textarea {
   margin: 22px 0;
 }
 
-.stat,
-.item,
-#statistics {
-  background: #fff;
-  border: 1px solid #ff93d2;
-  box-shadow: 8px 8px 0 0 #ff93d2;
-  padding: 20px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 28px;
-}
-
-.muted,
-.stat span,
-#resultCount {
-  color: #666;
-}
-
-/* ---- card ---- */
+/*  card  */
 .item {
   display: flex;
   flex-direction: column;
@@ -235,24 +215,12 @@ label textarea {
   margin: 0;
   font-size: 14px;
 }
-
-.outline {
-  margin-top: auto;
-  padding: 5px 15px;
-  font: inherit;
-  cursor: pointer;
-  background: #fff;
-  color: #ff93d2;
-  border: 1px solid #ff93d2;
-  font-weight: 600;
+.stat{
+    text-align: center;
+    border: 1px solid #ff93d2;
+    background-color: #fff;
+    padding-block: 10px;
 }
-
-.outline:hover {
-  background: #ff93d2;
-  color: #fff;
-}
-
-.stat,
 .item,
 #statistics {
   background: #fff;
@@ -273,7 +241,7 @@ label textarea {
   color: #666;
 }
 
-/* ---- Card ---- */
+/*  Card  */
 
 .item {
   position: relative;
@@ -290,7 +258,7 @@ label textarea {
   box-shadow: 5px 5px 0 0 #ff93d2;
 }
 
-/* ---- Card Header ---- */
+/*  Card Header  */
 
 .card-head {
   position: absolute;
@@ -298,7 +266,7 @@ label textarea {
   right: 0;
 }
 
-/* ---- Status Tags ---- */
+/*  Status Tags  */
 
 .tag {
   display: flex;
@@ -311,7 +279,7 @@ label textarea {
   letter-spacing: 1px;
   border-radius: 0;
 }
-
+/* circle */
 .tag::before {
   content: "";
   width: 6px;
@@ -321,16 +289,16 @@ label textarea {
 }
 
 .tag {
-  background: #ffe4f3;
-  color: #a82a70;
+  background: #ffdddd;
+  color: #8a0813;
 }
 
 .tag-found {
-  background: #e3f4e8;
-  color: #287844;
+  background: #e6f4e3;
+  color: #196500;
 }
 
-/* ---- Card Title ---- */
+/*  Card Title  */
 
 .item h3 {
   margin: 0;
@@ -348,7 +316,7 @@ label textarea {
   color: #777;
 }
 
-/* ---- Location and Date ---- */
+/*  Location and Date  */
 
 .card-facts {
   list-style: none;
@@ -374,7 +342,7 @@ label textarea {
   margin-bottom: 5px;
 }
 
-/* ---- View Details Button ---- */
+/*  View Details Button  */
 
 .outline {
   display: flex;
@@ -386,13 +354,14 @@ label textarea {
   font-size: 13px;
   cursor: pointer;
   background: #fff;
-  color: #a82a70;
+  color: #ff93d2;
   border: 1px solid #ff93d2;
   border-radius: 0;
   font-weight: 600;
 }
 
-.outline::after {
+/* only for the item cards */
+.item .outline::after {
   content: "↗";
   font-size: 18px;
 }

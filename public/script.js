@@ -388,7 +388,466 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+    // FILTER RANKED ITEMS:
+
+  function filterRankedItems(items) {
+    // array for the matching items
+    let filteredItems = [];
+
+    // go through every item
+    for (let item of items) {
+      let matches = true;
+
+      // check the category
+      if (categoryFilter.value !== "") {
+        if (item.category !== categoryFilter.value) {
+          matches = false;
+        }
+      }
+
+      // check the color
+      if (colorFilter.value !== "") {
+        if (item.color !== colorFilter.value) {
+          matches = false;
+        }
+      }
+
+      // check the location
+      if (locationFilter.value !== "") {
+        if (item.location !== locationFilter.value) {
+          matches = false;
+        }
+      }
+
+      // check the starting date
+      if (fromFilter.value !== "") {
+        if (item.date < fromFilter.value) {
+          matches = false;
+        }
+      }
+
+      // check the ending date
+      if (toFilter.value !== "") {
+        if (item.date > toFilter.value) {
+          matches = false;
+        }
+      }
+
+      // if it matches all the filters
+      if (matches === true) {
+        filteredItems.push(item);
+      }
+    }
+
+    return filteredItems;
+  }
+
+  // SEARCH AND FILTERS:
+
+  // when the search form is submitted
+  searchForm.addEventListener("submit", function (event) {
+    // prevent page refresh
+    event.preventDefault();
+
+    currentPage = 1;
+    loadItems();
+  });
+
+  // when the filters are submitted
+  filters.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    currentPage = 1;
+    loadItems();
+  });
+
+  // when ranked search is checked or unchecked
+  ranked.addEventListener("change", function () {
+    currentPage = 1;
+    loadItems();
+  });
+
+  // reset the filters
+  const resetButton = document.getElementById("reset");
+
+  resetButton.addEventListener("click", function () {
+    filters.reset();
+
+    // clear the search bar
+    query.value = "";
+
+    currentPage = 1;
+    loadItems();
+  });
+
+  // VIEW ITEM DETAILS:
+
+  async function viewItem(id) {
+    try {
+      // GET the item using its id
+      const item = await request("/items/" + id);
+      // save the selected item
+      selectedItem = item;
+
+      const detailBody = document.getElementById("detailBody");
+
+      // add the items info to the popup
+      detailBody.innerHTML = `
+        <h3>${escapeHTML(item.name)}</h3>
+
+        <p>
+          <strong>ID:</strong>
+          ${escapeHTML(item.id)}
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          ${escapeHTML(item.status)}
+        </p>
+
+        <p>
+          <strong>Category:</strong>
+          ${escapeHTML(item.category)}
+        </p>
+
+        <p>
+          <strong>Color:</strong>
+          ${escapeHTML(item.color)}
+        </p>
+
+        <p>
+          <strong>Location:</strong>
+          ${escapeHTML(item.location)}
+        </p>
+
+        <p>
+          <strong>Date:</strong>
+          ${escapeHTML(item.date)}
+        </p>
+
+        <p>
+          <strong>Description:</strong>
+          ${escapeHTML(item.description)}
+        </p>
+      `;
+
+      // clear prev errors
+      document.getElementById("detailError").textContent = "";
+
+      // open the popup
+      details.showModal();
+
+    } catch (error) {
+      message.textContent = error.message;
+      console.log(error);
+    }
+  }
+
+  // REPORT AN ITEM:
+
+  const reportButton = document.getElementById("report");
+
+  reportButton.addEventListener("click", function () {
+    // clear the form
+    itemForm.reset();
+
+    // not editing an item
+    editingId = null;
+
+    // change the title of the form
+    document.getElementById("formTitle").textContent =
+      "Report an item";
+
+    // clear prev errors
+    document.getElementById("formError").textContent = "";
+
+    // get todays date (YYYY-MM-DD)
+    const today = new Date().toISOString().split("T")[0];
+
+    // default date
+    itemForm.elements.date.value = today;
+
+    // user cant choose a future date
+    itemForm.elements.date.max = today;
+
+    // open the form
+    editor.showModal();
+  });
+
+  // EDIT AN ITEM:
+
+  const editButton = document.getElementById("edit");
+
+  editButton.addEventListener("click", function () {
+    // if no item was selected
+    if (selectedItem === null) {
+      return;
+    }
+
+    // save the id of the item we are editing
+    editingId = selectedItem.id;
+
+    // close the details popup
+    details.close();
+
+    // change the form title
+    document.getElementById("formTitle").textContent =
+      "Edit item";
+
+    // clear prev errors
+    document.getElementById("formError").textContent = "";
+
+    // max date
+    const today = new Date().toISOString().split("T")[0];
+    itemForm.elements.date.max = today;
+
+    // add the items current info to the form
+    itemForm.elements.name.value = selectedItem.name;
+    itemForm.elements.category.value = selectedItem.category;
+    itemForm.elements.color.value = selectedItem.color;
+    itemForm.elements.location.value = selectedItem.location;
+    itemForm.elements.description.value = selectedItem.description;
+    itemForm.elements.date.value = selectedItem.date;
+    itemForm.elements.status.value = selectedItem.status;
+
+    // open the form
+    editor.showModal();
+  });
+
+  // SAVE AN ITEM:
+
+  itemForm.addEventListener("submit", async function (event) {
+    // prevent page refresh
+    event.preventDefault();
+
+    const formError = document.getElementById("formError");
+    const saveButton = document.getElementById("save");
+
+    // clear prev errors
+    formError.textContent = "";
+
+    // disable button while saving
+    saveButton.disabled = true;
+
+    // get all the values from the form
+    const item = {
+      name: itemForm.elements.name.value.trim(),
+      category: itemForm.elements.category.value,
+      color: itemForm.elements.color.value.trim(),
+      location: itemForm.elements.location.value.trim(),
+      description: itemForm.elements.description.value.trim(),
+      date: itemForm.elements.date.value,
+      status: itemForm.elements.status.value
+    };
+
+    try {
+      // default: creating a new item
+      let endpoint = "/items";
+      let method = "POST";
+
+      // if we are editing an item
+      if (editingId !== null) {
+        endpoint = "/items/" + editingId;
+        method = "PUT";
+      }
+
+      // send the item to the backend
+      await request(endpoint, {
+        method: method,
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        // convert the object to JSON
+        body: JSON.stringify(item)
+      });
+
+      // close the form
+      editor.close();
+
+      // go back to first page
+      currentPage = 1;
+
+      // reload the data
+      await refresh();
+
+    } catch (error) {
+      // show the error in the form
+      formError.textContent = error.message;
+      console.log(error);
+
+    } finally {
+      // enable the button again
+      saveButton.disabled = false;
+    }
+  });
+
+  // DELETE AN ITEM:
+
+  const deleteButton = document.getElementById("remove");
+
+  deleteButton.addEventListener("click", async function () {
+    // if no item was selected
+    if (selectedItem === null) {
+      return;
+    }
+
+    // ask the user before deleting
+    const answer = confirm(
+      "Are you sure you want to delete this item?"
+    );
+
+    // if the user clicks cancel
+    if (answer === false) {
+      return;
+    }
+
+    // disable the button while deleting
+    deleteButton.disabled = true;
+
+    try {
+      // send DELETE request
+      await request("/items/" + selectedItem.id, {
+        method: "DELETE"
+      });
+
+      // close the popup
+      details.close();
+
+      // no item selected anymore
+      selectedItem = null;
+
+      // reload the data
+      await refresh();
+
+    } catch (error) {
+      document.getElementById("detailError").textContent =
+        error.message;
+
+      console.log(error);
+
+    } finally {
+      deleteButton.disabled = false;
+    }
+  });
+
+  // CLOSE POPUPS:
+
+  // get all the close buttons
+  const closeButtons = document.querySelectorAll(".close");
+
+  // go through each close button
+  for (let button of closeButtons) {
+    button.addEventListener("click", function () {
+      // get the popup the button is inside of
+      const dialog = button.closest("dialog");
+
+      // close it
+      dialog.close();
+    });
+  }
+
+  // LOAD STATISTICS:
+
+  async function loadStatistics() {
+    try {
+      // GET statistics from the backend
+      const data = await request("/evaluation");
+
+      // total number of items
+      const total = data.totalRecords;
+
+      let lost = 0;
+      let found = 0;
+
+      // total lost items
+      if (data.byStatus.Lost) {
+        lost = data.byStatus.Lost;
+      }
+
+      // total found items
+      if (data.byStatus.Found) {
+        found = data.byStatus.Found;
+      }
+
+      const summary = document.getElementById("summary");
+
+      // add the statistics to the html
+      summary.innerHTML = `
+        <div class="stat">
+          <span>Total reports</span>
+          <strong>${total}</strong>
+        </div>
+
+        <div class="stat">
+          <span>Lost items</span>
+          <strong>${lost}</strong>
+        </div>
+
+        <div class="stat">
+          <span>Found items</span>
+          <strong>${found}</strong>
+        </div>
+      `;
+
+      // CATEGORY CHART:
+
+      const chart = document.getElementById("chart");
+
+      // clear prev chart
+      chart.innerHTML = "";
+
+      // go through each category
+      for (let category in data.byCategory) {
+        // total items in the category
+        const count = data.byCategory[category];
+
+        let percentage = 0;
+
+        // calculate the percentage
+        if (total > 0) {
+          percentage = (count / total) * 100;
+        }
+
+        // create a row for the category
+        const row = document.createElement("div");
+
+        // add css class
+        row.classList.add("bar-row");
+
+        // add the category, bar and total
+        row.innerHTML = `
+          <span>${escapeHTML(category)}</span>
+
+          <div class="track">
+            <div class="bar" style="width: ${percentage}%">
+            </div>
+          </div>
+
+          <span>${count}</span>
+        `;
+
+        // add row to chart
+        chart.appendChild(row);
+      }
+
+    } catch (error) {
+      document.getElementById("chart").textContent =
+        "Unable to load statistics: " + error.message;
+
+      console.log(error);
+    }
+  }
+
+  // resfresh EVERYTHING:
+
+  async function refresh() {
+    await loadFilters();
+    await loadItems();
+    await loadStatistics();
+  }
+
   // so it shows up
-  loadFilters();
-  loadItems();
+  refresh();
+
 });
