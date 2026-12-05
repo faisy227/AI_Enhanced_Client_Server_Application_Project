@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // send a GET to the ranked search
-        const result = await request("/search?" + params.toString());
+        const result = await requestSmartSearch(request, params);
         // save the search results
         items = result.data;
         // add the rest of filters

@@ -2,7 +2,8 @@ const path = require('path');
 const cors = require('cors');
 const express = require('express');
 
-const itemsRepository = require('./itemsRepository')
+const itemsRepository = require('./itemsRepository');
+const { smartSearch } = require('./backendGPT');
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -300,6 +301,26 @@ app.get('/api/evaluation', (req, res) => {
     byCategory: countBy('category'),
     byLocation: countBy('location'),
   });
+});
+
+// smart-search route
+app.get('/api/smart-search', async(req, res) => {
+  const query = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+
+  if(!query || query.length > 200) {
+    throw new HttpError(400, 'Search query must be 1-200 characters');
+  }
+
+  const { status } = req.query;
+  const candidates = status ? items.filter(item => item.status === status) : items;
+
+  try {
+    const data = await smartSearch(query, candidates);
+    res.json({ query, count: data.length, data });
+  } catch (error) {
+    console.error('Smart search failed: ', error.message);
+    throw new HttpError(502, 'Smart search is temporarily unavailable');
+  }
 });
 
 app.use('/api', (req, res, next) => {
