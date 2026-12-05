@@ -1,11 +1,11 @@
-const fs = require('fs/promises');
 const path = require('path');
 const cors = require('cors');
 const express = require('express');
 
+const itemsRepository = require('./itemsRepository')
+
 const app = express();
 const PORT = process.env.PORT || 8000;
-const DATA_FILE = path.join(__dirname, 'data', 'items.json');
 
 const STATUSES = ['Lost', 'Found'];
 const CATEGORIES = [
@@ -29,19 +29,13 @@ class HttpError extends Error {
 }
 
 let items = [];
-let writeQueue = Promise.resolve();
 
 async function loadItems() {
-  items = JSON.parse(await fs.readFile(DATA_FILE, 'utf8'));
+  items = await itemsRepository.loadItems();
 }
 
 function saveItems() {
-  writeQueue = writeQueue.then(async () => {
-    const tmp = DATA_FILE + '.tmp';
-    await fs.writeFile(tmp, JSON.stringify(items, null, 4));
-    await fs.rename(tmp, DATA_FILE); // atomic swap
-  });
-  return writeQueue;
+  return itemsRepository.saveItems(items);
 }
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -331,7 +325,7 @@ app.use((err, req, res, next) => {
 loadItems()
   .then(() => {
     console.log(`Loaded ${items.length} records`);
-    app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+    app.listen(PORT, () => console.log(`Server is running on port http://localhost:${PORT}`));
   })
   .catch((err) => {
     console.error('Could not load items.json:', err.message);
