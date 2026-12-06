@@ -22,9 +22,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // container where item cards will appear
   const cards = document.getElementById("cards");
 
-  // search form and search input
+  // search form, search input, and smart search
   const searchForm = document.getElementById("searchForm");
   const query = document.getElementById("query");
+  const smartSearchToggle = document.getElementById("smartSearchToggle");
 
   //  filter form
   const filters = document.getElementById("filters");
@@ -37,7 +38,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const fromFilter = document.getElementById("from");
   const toFilter = document.getElementById("to");
   const sortFilter = document.getElementById("sort");
-
 
   //  pagination buttons
   const prevButton = document.getElementById("prev");
@@ -150,8 +150,32 @@ document.addEventListener("DOMContentLoaded", function () {
       // toal number of results
       let total = 0;
 
+      // AI smart search
+      if (smartSearchToggle.checked && searchText !== "") {
+        sortFilter.disabled = true;
+        const params = new URLSearchParams({ q: searchText });
+
+        if (statusFilter.value) {
+          params.set("status", statusFilter.value);
+        }
+
+        const result = await requestSmartSearch(request, params);
+        items = result.data.filter(
+          (item) =>
+            (!categoryFilter.value || item.category === categoryFilter.value) &&
+            (!fromFilter.value || item.date >= fromFilter.value) &&
+            (!colorFilter.value || item.color === colorFilter.value) &&
+            (!locationFilter.value || item.location === locationFilter.value) &&
+            (!toFilter.value || item.date <= toFilter.value),
+        );
+
+        total = items.length;
+        currentPage = 1;
+        totalPages = 1;
+      } else {
         // NOT RANKED:
         sortFilter.disabled = false;
+
         // GET request
         const params = new URLSearchParams();
         // wanted page
@@ -214,8 +238,7 @@ document.addEventListener("DOMContentLoaded", function () {
           // Stop the function
           return;
         }
-
-
+      }
       // display the items
       displayItems(items);
 
@@ -262,7 +285,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       //asd the items info into the card
-     card.innerHTML = `
+      card.innerHTML = `
     <div class="card-head">
         <span class="tag tag-${escapeHTML(statusClass)}">
             ${escapeHTML(item.status)}
@@ -345,7 +368,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-
   // SEARCH AND FILTERS:
 
   // when the search form is submitted
@@ -364,7 +386,6 @@ document.addEventListener("DOMContentLoaded", function () {
     currentPage = 1;
     loadItems();
   });
-
 
   // reset the filters
   const resetButton = document.getElementById("reset");
@@ -435,7 +456,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // open the popup
       details.showModal();
-
     } catch (error) {
       message.textContent = error.message;
       console.log(error);
@@ -454,8 +474,7 @@ document.addEventListener("DOMContentLoaded", function () {
     editingId = null;
 
     // change the title of the form
-    document.getElementById("formTitle").textContent =
-      "Report an item";
+    document.getElementById("formTitle").textContent = "Report an item";
 
     // clear prev errors
     document.getElementById("formError").textContent = "";
@@ -490,8 +509,7 @@ document.addEventListener("DOMContentLoaded", function () {
     details.close();
 
     // change the form title
-    document.getElementById("formTitle").textContent =
-      "Edit item";
+    document.getElementById("formTitle").textContent = "Edit item";
 
     // clear prev errors
     document.getElementById("formError").textContent = "";
@@ -536,7 +554,7 @@ document.addEventListener("DOMContentLoaded", function () {
       location: itemForm.elements.location.value.trim(),
       description: itemForm.elements.description.value.trim(),
       date: itemForm.elements.date.value,
-      status: itemForm.elements.status.value
+      status: itemForm.elements.status.value,
     };
 
     try {
@@ -554,11 +572,11 @@ document.addEventListener("DOMContentLoaded", function () {
       await request(endpoint, {
         method: method,
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
 
         // convert the object to JSON
-        body: JSON.stringify(item)
+        body: JSON.stringify(item),
       });
 
       // close the form
@@ -569,12 +587,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // reload the data
       await refresh();
-
     } catch (error) {
       // show the error in the form
       formError.textContent = error.message;
       console.log(error);
-
     } finally {
       // enable the button again
       saveButton.disabled = false;
@@ -592,9 +608,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ask the user before deleting
-    const answer = confirm(
-      "Are you sure you want to delete this item?"
-    );
+    const answer = confirm("Are you sure you want to delete this item?");
 
     // if the user clicks cancel
     if (answer === false) {
@@ -607,7 +621,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       // send DELETE request
       await request("/items/" + selectedItem.id, {
-        method: "DELETE"
+        method: "DELETE",
       });
 
       // close the popup
@@ -618,13 +632,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // reload the data
       await refresh();
-
     } catch (error) {
-      document.getElementById("detailError").textContent =
-        error.message;
+      document.getElementById("detailError").textContent = error.message;
 
       console.log(error);
-
     } finally {
       deleteButton.disabled = false;
     }
@@ -729,7 +740,6 @@ document.addEventListener("DOMContentLoaded", function () {
         // add row to chart
         chart.appendChild(row);
       }
-
     } catch (error) {
       document.getElementById("chart").textContent =
         "Unable to load statistics: " + error.message;
@@ -748,5 +758,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // so it shows up
   refresh();
-
 });

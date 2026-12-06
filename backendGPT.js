@@ -53,12 +53,15 @@ async function smartSearch(query, items) {
 
   const result = await response.json();
   const { ids } = JSON.parse(result.choices[0].message.content);
-  if(!Array.isArray(ids)) {
+  if (!Array.isArray(ids)) {
     throw new Error(`Groq returned an invalid ranking`);
   }
 
-  const itemsById = new Map(items.map(item => [item.id, item]));
-  return [...new Set(ids)].filter(id => itemsById.has(id)).slice(0, 3).map(id => itemsById.get(id));
+  const itemsById = new Map(items.map((item) => [item.id, item]));
+  return [...new Set(ids)]
+    .filter((id) => itemsById.has(id))
+    .slice(0, 3)
+    .map((id) => itemsById.get(id));
 }
 
-module.exports = { smartSearch};
+module.exports = { smartSearch };
