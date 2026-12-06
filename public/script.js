@@ -38,8 +38,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const toFilter = document.getElementById("to");
   const sortFilter = document.getElementById("sort");
 
-  //  ranked search checkbox
-  const ranked = document.getElementById("ranked");
 
   //  pagination buttons
   const prevButton = document.getElementById("prev");
@@ -152,47 +150,6 @@ document.addEventListener("DOMContentLoaded", function () {
       // toal number of results
       let total = 0;
 
-      //  if the user selected ranked search
-      if (ranked.checked === true && searchText !== "") {
-        // search query parameters
-        const params = new URLSearchParams();
-        params.set("q", searchText);
-        // request up to 100 matching records
-        params.set("limit", 100);
-
-        // status filter
-        if (statusFilter.value !== "") {
-          params.set("status", statusFilter.value);
-        }
-
-        // send a GET to the ranked search
-        const result = await requestSmartSearch(request, params);
-        // save the search results
-        items = result.data;
-        // add the rest of filters
-        items = filterRankedItems(items);
-        // total matching items
-        total = items.length;
-        // total number of pages
-        totalPages = Math.ceil(total / limit);
-
-        // Has to have min one page
-        if (totalPages === 0) {
-          totalPages = 1;
-        }
-        // its the current page
-        if (currentPage > totalPages) {
-          currentPage = totalPages;
-        }
-        // calculate where the current page starts
-        const start = (currentPage - 1) * limit;
-        // calculate where the current page ends
-        const end = start + limit;
-        // keep the items for the current page
-        items = items.slice(start, end);
-        // Disable sorting because ranked search
-        sortFilter.disabled = true;
-      } else {
         // NOT RANKED:
         sortFilter.disabled = false;
         // GET request
@@ -257,7 +214,7 @@ document.addEventListener("DOMContentLoaded", function () {
           // Stop the function
           return;
         }
-      }
+
 
       // display the items
       displayItems(items);

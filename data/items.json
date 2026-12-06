@@ -498,5 +498,15 @@
         "location": "Tait McKenzie Centre",
         "date": "2026-11-23",
         "status": "Lost"
+    },
+    {
+        "id": 151,
+        "name": "Asus Laptop",
+        "color": "Black",
+        "description": "A laptop",
+        "location": "Ross Library",
+        "category": "Electronics",
+        "date": "2026-12-06",
+        "status": "Lost"
     }
 ]
