@@ -345,59 +345,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-    // FILTER RANKED ITEMS:
-
-  function filterRankedItems(items) {
-    // array for the matching items
-    let filteredItems = [];
-
-    // go through every item
-    for (let item of items) {
-      let matches = true;
-
-      // check the category
-      if (categoryFilter.value !== "") {
-        if (item.category !== categoryFilter.value) {
-          matches = false;
-        }
-      }
-
-      // check the color
-      if (colorFilter.value !== "") {
-        if (item.color !== colorFilter.value) {
-          matches = false;
-        }
-      }
-
-      // check the location
-      if (locationFilter.value !== "") {
-        if (item.location !== locationFilter.value) {
-          matches = false;
-        }
-      }
-
-      // check the starting date
-      if (fromFilter.value !== "") {
-        if (item.date < fromFilter.value) {
-          matches = false;
-        }
-      }
-
-      // check the ending date
-      if (toFilter.value !== "") {
-        if (item.date > toFilter.value) {
-          matches = false;
-        }
-      }
-
-      // if it matches all the filters
-      if (matches === true) {
-        filteredItems.push(item);
-      }
-    }
-
-    return filteredItems;
-  }
 
   // SEARCH AND FILTERS:
 
@@ -418,11 +365,6 @@ document.addEventListener("DOMContentLoaded", function () {
     loadItems();
   });
 
-  // when ranked search is checked or unchecked
-  ranked.addEventListener("change", function () {
-    currentPage = 1;
-    loadItems();
-  });
 
   // reset the filters
   const resetButton = document.getElementById("reset");
