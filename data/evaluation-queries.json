@@ -1,0 +1,151 @@
+[
+    {
+        "query": "black headphones near Scott Library",
+        "expectedIds": [101]
+    },
+
+    {
+        "query": "anyone find a student ID in a clear holder at the Student Centre", 
+        "expectedIds": [102]
+    },
+
+    {
+        "query": "blue insulated water bottle with a dent at the bottom near Vari Hall",
+        "expectedIds": [103]
+    },
+
+    {
+        "query": "white AirPods at Scott Library",
+        "expectedIds": [104]
+    },
+
+    {
+        "query": "black Nike school bag near Curtis Lecture Halls",
+        "expectedIds": [105]
+    },
+
+    {
+        "query": "black Samsung phone in rubber case near Vari Hall",
+        "expectedIds": [106]
+    },
+
+    {
+        "query": "65W Dell power adapter at Steacie Library",
+        "expectedIds": [107]
+    },
+
+    {
+        "query": "red rain umbrella with loop for your wrist at York Lanes",
+        "expectedIds": [108]
+    },
+
+    {
+        "query": "brown bifold wallet found at Student Centre",
+        "expectedIds": [109]
+    },
+
+    {
+        "query": "looking for black rectangular spectacles in hard case at Scott Library",
+        "expectedIds": [110]
+    },
+
+    {
+        "query": "grey Casio calculator with slide-on cover at Ross",
+        "expectedIds": [111]
+    },
+
+    {
+        "query": "navy bag with white stripes found near Curtis lecture rooms",
+        "expectedIds": [112]
+    },
+
+    {
+        "query": "three door keys on green ring around Vari",
+        "expectedIds": [113]
+    },
+
+    {
+        "query": "little red USB memory stick with cap at Steacie",
+        "expectedIds": [114]
+    },
+
+    {
+        "query": "pink insulated cup with handle and straw at Student Centre",
+        "expectedIds": [116]
+    },
+
+    {
+        "query": "black iPhone with cracked corner and clear cover at Scott",
+        "expectedIds": [117]
+    },
+
+    {
+        "query": "green spiral pad with calculus class notes in Ross",
+        "expectedIds": [118]
+    },
+
+    {
+        "query": "purple pouch with pens and highlighters in Curtis lecture halls",
+        "expectedIds": [119]
+    },
+
+    {
+        "query": "beige flower-print shoulder tote at York Lanes",
+        "expectedIds": [122]
+    },
+
+    {
+        "query": "someone found green bus pass in a sleeve near York University subway stop",
+        "expectedIds": [124]
+    },
+
+    {
+        "query": "grey padded case for 13 inch laptop lost at Steacie",
+        "expectedIds": [125]
+    },
+
+    {
+        "query": "black gloves that work with phone screen found at Vari Hall",
+        "expectedIds": [126]
+    },
+
+    {
+        "query": "white MacBook charger with woven cord at Scott Library", 
+        "expectedIds": [128]
+    },
+
+    {
+        "query": "blue portable speaker at gym",
+        "expectedIds": [131]
+    },
+
+    {
+        "query": "lost remote for car on metal ring around York Lanes",
+        "expectedIds": [133]
+    },
+
+    {
+        "query": "books or notebooks with math class notes inside",
+        "expectedIds": [118, 135]
+    },
+
+    {
+        "query": "bags reported in Curtis Lecture Halls that you wear on your back",
+        "expectedIds": [105, 112]
+    },
+
+    {
+        "query": "blue water bottles that somebody found",
+        "expectedIds": [103, 127]
+    },
+
+    {
+        "query": "found over-ear wireless headphones",
+        "expectedIds": [101, 141]
+    },
+
+    {
+        "query": "umbrellas reported on campus",
+        "expectedIds": [108, 147]
+    }
+]
